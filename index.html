@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musik</title>
+    <style>
+        html, body { margin: 0; background: transparent; }
+
+        #tombol {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.18);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.2s, background 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #tombol:active { opacity: 1; background: rgba(255, 255, 255, 0.3); }
+        #tombol svg { width: 18px; height: 18px; fill: rgba(255, 255, 255, 0.9); }
+        #tombol .pause { display: none; }
+        #tombol.main .play { display: none; }
+        #tombol.main .pause { display: block; }
+    </style>
+</head>
+<body>
+
+    <audio id="musik" loop autoplay style="display:none;">
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="tombol" aria-label="Play / Pause">
+        <svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+
+    <script>
+        var audio = document.getElementById("musik");
+        var tombol = document.getElementById("tombol");
+
+        function mulai() { audio.play(); }
+
+        audio.addEventListener("play", () => tombol.classList.add("main"));
+        audio.addEventListener("pause", () => tombol.classList.remove("main"));
+
+        tombol.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (audio.paused) { audio.play(); } else { audio.pause(); }
+        });
+
+        window.addEventListener("load", () => {
+            audio.play().catch(() => {
+                document.addEventListener("touchstart", mulai, { once: true });
+                document.addEventListener("click", mulai, { once: true });
+            });
+        });
+    </script>
+
+</body>
+</html>
